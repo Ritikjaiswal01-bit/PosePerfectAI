@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 
-const SplashScreen = () => {
+const WelcomeScreen = ({ navigation }: any) => {
   return (
    <View style={styles.container}>
   <Image
@@ -25,9 +25,11 @@ const SplashScreen = () => {
     Analysis & Correction
   </Text>
 
-  <TouchableOpacity style={styles.button}>
-    <Text style={styles.buttonText}>Get Started</Text>
-  </TouchableOpacity>
+  <TouchableOpacity
+  style={styles.button}
+  onPress={() => navigation.navigate('Home')}>
+  <Text style={styles.buttonText}>Get Started</Text>
+</TouchableOpacity>
 
   <Text style={styles.bottomText}>
     Stay Fit. Stay Balanced.
@@ -103,4 +105,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default SplashScreen;
+export default WelcomeScreen;
