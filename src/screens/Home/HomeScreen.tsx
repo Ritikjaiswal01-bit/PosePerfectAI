@@ -1,23 +1,28 @@
 import React from 'react';
 import {
   SafeAreaView,
+  ScrollView,
   StyleSheet,
-  Text,
-  View,
 } from 'react-native';
+
+import HomeHeader from '../../components/Home/HomeHeader';
+import HeroBanner from '../../components/Home/HeroBanner';
+import QuickActionGrid from '../../components/Home/QuickActionGrid';
 
 const HomeScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.menu}>☰</Text>
-        <Text style={styles.notification}>🔔</Text>
-      </View>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}>
 
-      <Text style={styles.greeting}>Good Morning 👋</Text>
-      <Text style={styles.subtitle}>
-        Ready to improve your pose today?
-      </Text>
+        <HomeHeader />
+
+        <HeroBanner />
+
+        <QuickActionGrid />
+
+      </ScrollView>
     </SafeAreaView>
   );
 };
@@ -29,33 +34,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F7FAF8',
     paddingHorizontal: 20,
-    paddingTop: 20,
   },
 
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-
-  menu: {
-    fontSize: 28,
-  },
-
-  notification: {
-    fontSize: 24,
-  },
-
-  greeting: {
-    fontSize: 32,
-    fontWeight: '700',
-    color: '#222',
-    marginTop: 25,
-  },
-
-  subtitle: {
-    fontSize: 17,
-    color: '#666',
-    marginTop: 8,
+  content: {
+    paddingBottom: 30,
   },
 });
