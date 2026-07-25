@@ -1,4 +1,5 @@
 import React from 'react';
+import BottomTabs from './BottomTabs';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
@@ -19,10 +20,10 @@ const AppNavigator = () => {
           component={WelcomeScreen}
         />
 
-        <Stack.Screen
-          name="Home"
-          component={HomeScreen}
-        />
+       <Stack.Screen
+       name="Main"
+       component={BottomTabs}
+/>
 
       </Stack.Navigator>
     </NavigationContainer>
