@@ -1,4 +1,8 @@
-import React, {useState} from 'react';
+import React from 'react';
+interface CategoryTabsProps {
+  selectedCategory: string;
+  onSelectCategory: (category: string) => void;
+}
 import {
   ScrollView,
   TouchableOpacity,
@@ -15,8 +19,11 @@ const categories = [
   'Advanced',
 ];
 
-const CategoryTabs = () => {
-  const [selected, setSelected] = useState('All');
+const CategoryTabs = ({
+  selectedCategory,
+  onSelectCategory,
+}: CategoryTabsProps) => {
+  
 
   return (
     <ScrollView
@@ -26,17 +33,18 @@ const CategoryTabs = () => {
 
       {categories.map(item => (
         <TouchableOpacity
+        
           key={item}
-          onPress={() => setSelected(item)}
+          onPress={() => onSelectCategory(item)}
           style={[
             styles.chip,
-            selected === item && styles.activeChip,
+           selectedCategory === item && styles.activeChip
           ]}>
 
           <Text
             style={[
               styles.text,
-              selected === item && styles.activeText,
+              selectedCategory === item && styles.activeText
             ]}>
             {item}
           </Text>
