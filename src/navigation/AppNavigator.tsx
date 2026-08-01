@@ -1,4 +1,5 @@
 import React from 'react';
+import PoseDetailScreen from '../screens/PoseDetail/PoseDetailScreen';
 import BottomTabs from './BottomTabs';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -6,7 +7,15 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import WelcomeScreen from '../screens/Welcome/WelcomeScreen';
 import HomeScreen from '../screens/Home/HomeScreen';
 
-const Stack = createNativeStackNavigator();
+export type RootStackParamList = {
+  Welcome: undefined;
+  Main: undefined;
+  PoseDetail: {
+    pose: any;
+  };
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const AppNavigator = () => {
   return (
@@ -23,7 +32,12 @@ const AppNavigator = () => {
        <Stack.Screen
        name="Main"
        component={BottomTabs}
-/>
+      />
+
+      <Stack.Screen
+      name="PoseDetail"
+       component={PoseDetailScreen}
+      />
 
       </Stack.Navigator>
     </NavigationContainer>

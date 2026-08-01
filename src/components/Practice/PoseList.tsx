@@ -1,4 +1,5 @@
 import React from 'react';
+import {useNavigation} from '@react-navigation/native';
 import {yogaPoses} from '../../data/yogaPoses';
 import {View, Text, StyleSheet} from 'react-native';
 import PoseCard from './PoseCard';
@@ -11,6 +12,7 @@ const PoseList = ({
   selectedCategory,
 }: PoseListProps) => {
 
+  const navigation = useNavigation<any>();
   const filteredPoses =
     selectedCategory === 'All'
       ? yogaPoses
@@ -44,9 +46,14 @@ const PoseList = ({
     key={pose.id}
     image={pose.image}
     title={pose.title}
-    benefit={pose.benefit}
+    benefit={pose.benefits[0]}
     difficulty={pose.difficulty}
     duration={pose.duration}
+    onPress={() =>
+  navigation.navigate('PoseDetail', {
+    pose: pose,
+  })
+}
   />
 ))}
     </View>
