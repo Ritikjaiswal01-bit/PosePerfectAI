@@ -6,6 +6,7 @@ import InstructionsCard from '../../components/PoseDetail/InstructionsCard';
 import AICoachCard from '../../components/PoseDetail/AICoachCard';
 import {RootStackParamList} from '../../navigation/AppNavigator';
 import {SafeAreaView, StyleSheet} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 
 import PoseHeader from '../../components/PoseDetail/PoseHeader';
 
@@ -14,6 +15,8 @@ const PoseDetailScreen = () => {
   useRoute<RouteProp<RootStackParamList, 'PoseDetail'>>();
 
   const {pose} = route.params;
+
+  const navigation = useNavigation<any>();
   return (
    <SafeAreaView style={styles.container}>
   <ScrollView
@@ -36,10 +39,8 @@ const PoseDetailScreen = () => {
     />
 
     <AICoachCard
-    onPress={() => {
-    console.log('Start AI Coaching');
-  }}
-  />
+  onPress={() => navigation.navigate('Camera')}
+   />
 
   </ScrollView>
   </SafeAreaView>

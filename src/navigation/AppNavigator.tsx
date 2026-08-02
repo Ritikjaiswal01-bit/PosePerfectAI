@@ -3,16 +3,19 @@ import PoseDetailScreen from '../screens/PoseDetail/PoseDetailScreen';
 import BottomTabs from './BottomTabs';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
+import CameraScreen from '../screens/Camera/CameraScreen';
 import WelcomeScreen from '../screens/Welcome/WelcomeScreen';
 import HomeScreen from '../screens/Home/HomeScreen';
 
 export type RootStackParamList = {
   Welcome: undefined;
   Main: undefined;
+
   PoseDetail: {
     pose: any;
   };
+
+  Camera: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -37,6 +40,11 @@ const AppNavigator = () => {
       <Stack.Screen
       name="PoseDetail"
        component={PoseDetailScreen}
+      />
+
+      <Stack.Screen
+       name="Camera"
+     component={CameraScreen}
       />
 
       </Stack.Navigator>
